@@ -1,6 +1,6 @@
 // Offline support for the web version (not used inside the Android/iPhone app).
 // Always tries the network first, so updates show up right away; the cache is only for offline use.
-const CACHE = 'shekel-buddy-v4';
+const CACHE = 'shekel-buddy-v5';
 const FILES = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/fredoka-hebrew.woff2', 'fonts/fredoka-latin.woff2', 'lib/ocr/tesseract.min.js', 'lib/ocr/worker.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); self.skipWaiting(); });

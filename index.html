@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -126,6 +126,21 @@ button{cursor:pointer;border:0}
 .pending b{color:var(--ink)}
 .pending select{border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px;padding:3px 10px;min-height:34px;color:var(--ink)}
 
+
+/* Bottom menu */
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:2px solid var(--line);padding:6px max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(8px,env(safe-area-inset-left));box-shadow:0 -6px 18px rgba(232,34,111,.10)}
+.tabs button{position:relative;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;border-radius:16px;font-size:13px;font-weight:600;color:var(--soft)}
+.tabs button svg{width:26px;height:26px}
+.tabs button[aria-current=page]{color:var(--hot);background:var(--bg2)}
+.badge{position:absolute;top:4px;inset-inline-end:calc(50% - 26px);min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--pink);color:#fff;font-style:normal;font-size:12px;line-height:20px;text-align:center}
+.quick{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:0 4px 0 var(--line);text-align:start}
+.quick svg{width:22px;height:22px;color:var(--pink);flex:none}
+.quick b{display:block;font-size:16px;font-weight:600}
+.quick span span{color:var(--soft);font-size:14px}
+.view .card:first-child{margin-top:16px}
+.budsum{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-top:12px}
+
 /* Live scanner */
 .scan{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
 .scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -170,10 +185,11 @@ button{cursor:pointer;border:0}
     <p data-t="sub"></p>
   </div>
   <div class="lang" role="group" aria-label="Language">
-    <button id="lhe" aria-pressed="true">עב</button><button id="len" aria-pressed="false">EN</button>
+    <button id="len" aria-pressed="true">EN</button><button id="lhe" aria-pressed="false">עב</button>
   </div>
 </header>
 
+<div class="view" data-view="home">
 <section class="res" aria-live="polite">
   <div class="lbl" data-t="youpay"></div>
   <div class="big num" id="bigIls">₪0.00</div>
@@ -199,13 +215,31 @@ button{cursor:pointer;border:0}
   <div class="chips" id="chips"></div>
 </section>
 
-<section class="card">
-  <div class="sumrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-    <div class="txt"><b id="sumWhere"></b><span id="sumLine"></span></div>
-    <button class="chg" id="chg" type="button" aria-expanded="false" data-t="change"></button>
+<button class="quick" id="quick" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b id="sumWhere"></b><span id="sumLine"></span></span></button>
+</div>
+
+<div class="view" data-view="cart" hidden>
+<section class="card cart">
+  <h2 data-t="basket"></h2>
+  <p class="empty" id="empty" data-t="empty"></p>
+  <div id="cats"></div>
+  <div id="sumBox" hidden>
+    <div class="sum"><span data-t="baskettot"></span><span><span class="num" id="bUsd"></span> · <span class="num ils" id="bIls"></span></span></div>
+    <button class="ghost" id="clearAll" type="button" data-t="clearall"></button>
   </div>
-  <div class="more" id="more" hidden>
+</section>
+</div>
+<div class="view" data-view="budgets" hidden>
+<section class="card">
+  <h2 data-t="budgets"></h2>
+  <p class="note" style="margin:0 0 10px" data-t="budNote"></p>
+  <div class="budgets" id="budgets"></div>
+  <div id="budSum"></div>
+</section>
+</div>
+<div class="view" data-view="settings" hidden>
+<section class="card">
+  <h2 data-t="settings"></h2>
     <button class="locbtn" id="loc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-t="useloc"></span></button>
     <div class="grid">
       <div class="f"><label for="state" data-t="state"></label><select id="state"></select></div>
@@ -215,21 +249,17 @@ button{cursor:pointer;border:0}
     <div class="fxline"><span class="dot" id="fxDot"></span><span id="fxInfo"></span><button type="button" id="fxRefresh" data-t="refresh"></button></div>
     <div class="f" style="margin-top:14px"><span class="l" data-t="cardfee"></span><div class="fees" id="fees"></div></div>
     <p class="note" data-t="note"></p>
-  </div>
-</section>
-
-<section class="card cart">
-  <div class="carthead"><h2 data-t="basket"></h2><button class="chg" id="budBtn" type="button" aria-expanded="false" data-t="budgets"></button></div>
-  <div class="budgets" id="budgets" hidden></div>
-  <p class="empty" id="empty" data-t="empty"></p>
-  <div id="cats"></div>
-  <div id="sumBox" hidden>
-    <div class="sum"><span data-t="baskettot"></span><span><span class="num" id="bUsd"></span> · <span class="num ils" id="bIls"></span></span></div>
-    <button class="ghost" id="clearAll" type="button" data-t="clearall"></button>
-  </div>
-</section>
+  </section>
+</div>
 
 </div>
+
+<nav class="tabs" aria-label="Menu">
+  <button type="button" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span data-t="tHome"></span></button>
+  <button type="button" data-go="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span data-t="tCart"></span><i class="badge" id="badge" hidden></i></button>
+  <button type="button" data-go="budgets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg><span data-t="budgets"></span></button>
+  <button type="button" data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-t="tSettings"></span></button>
+</nav>
 
 <div class="scan" id="scanner" hidden>
   <video id="vid" playsinline muted autoplay></video>
@@ -250,6 +280,6 @@ button{cursor:pointer;border:0}
 </div>
 
 <script src="lib/ocr/tesseract.min.js" defer></script>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>
