@@ -1,5 +1,5 @@
 // Offline support for the web version (not used inside the Android/iPhone app).
-const CACHE = 'shekel-buddy-v2';
+const CACHE = 'shekel-buddy-v3';
 const FILES = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/fredoka-hebrew.woff2', 'fonts/fredoka-latin.woff2', 'lib/ocr/tesseract.min.js', 'lib/ocr/worker.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

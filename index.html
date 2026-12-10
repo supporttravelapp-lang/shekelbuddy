@@ -94,6 +94,38 @@ button{cursor:pointer;border:0}
 .empty{color:var(--soft);font-size:15px;margin:0}
 .ghost{background:none;color:var(--soft);text-decoration:underline;min-height:40px;font-size:14px}
 
+
+/* Cart by category */
+.carthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.carthead h2{margin:0}
+.budgets{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px 10px;align-items:center;padding:10px 0 14px;border-bottom:2px dashed var(--line);margin-bottom:6px}
+.budgets label{display:flex;align-items:center;gap:8px;font-size:15px}
+.budgets .bi{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--field);padding:0 8px;direction:ltr}
+.budgets .bi span{color:var(--soft);font-weight:600}
+.budgets input{width:100%;border:0;background:none;min-height:40px;font-size:16px;text-align:center;outline:none;color:var(--ink)}
+.cat{margin-top:12px;border-radius:18px;background:var(--field);padding:10px 12px;border:2px solid var(--line)}
+.cat.over{border-color:var(--hot)}
+.cathd{display:flex;align-items:center;gap:8px;font-weight:600}
+.cathd .nm{flex:1}
+.cathd .nm small{color:var(--soft);font-weight:400;font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.bar{height:10px;border-radius:99px;background:#fff;margin:8px 0 2px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--pink)}
+.cat.over .bar i{background:var(--hot)}
+.budtxt{font-size:13px;color:var(--soft)}
+.cat.over .budtxt{color:var(--hot);font-weight:600}
+.items{list-style:none;margin:4px 0 0;padding:0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:2px 8px;align-items:center;padding:8px 0;border-top:1.5px dashed var(--line)}
+.items .iname{border:0;background:none;font-size:16px;font-weight:600;color:var(--ink);padding:2px 0;width:100%;outline:none;border-bottom:1.5px solid transparent}
+.items .iname:focus{border-bottom-color:var(--pink)}
+.items .ip{text-align:end;font-size:15px}
+.items .ip b{display:block;color:var(--pink);font-size:17px}
+.items .x{grid-row:span 2;background:none;width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--soft)}
+.items select{grid-column:1/3;justify-self:start;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:13px;padding:3px 10px;min-height:30px;color:var(--soft)}
+.pending{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:15px;color:var(--soft)}
+.pending b{color:var(--ink)}
+.pending select{border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px;padding:3px 10px;min-height:34px;color:var(--ink)}
+
 /* Live scanner */
 .scan{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
 .scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -162,6 +194,7 @@ button{cursor:pointer;border:0}
     <button class="btn b3" id="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="add"></span></button>
   </div>
   <input id="file" type="file" accept="image/*" capture="environment" hidden>
+  <div class="pending" id="pending" hidden></div>
   <p class="msg" id="msg"></p>
   <div class="chips" id="chips"></div>
 </section>
@@ -185,10 +218,11 @@ button{cursor:pointer;border:0}
   </div>
 </section>
 
-<section class="card">
-  <h2 data-t="basket"></h2>
-  <ul class="list" id="list"></ul>
+<section class="card cart">
+  <div class="carthead"><h2 data-t="basket"></h2><button class="chg" id="budBtn" type="button" aria-expanded="false" data-t="budgets"></button></div>
+  <div class="budgets" id="budgets" hidden></div>
   <p class="empty" id="empty" data-t="empty"></p>
+  <div id="cats"></div>
   <div id="sumBox" hidden>
     <div class="sum"><span data-t="baskettot"></span><span><span class="num" id="bUsd"></span> · <span class="num ils" id="bIls"></span></span></div>
     <button class="ghost" id="clearAll" type="button" data-t="clearall"></button>
