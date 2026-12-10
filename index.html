@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#ffd3e6">
+<meta name="color-scheme" content="light only">
 <title>Shekel Buddy</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -11,11 +12,12 @@
 <style>
 @font-face{font-family:Fredoka;src:url(fonts/fredoka-hebrew.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Fredoka;src:url(fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light dark;--bg:light-dark(#ffd3e6,#2a1230);--card:light-dark(#fff,#3b1b43);--ink:light-dark(#3a1238,#ffe9f4);--soft:light-dark(#8a4f7f,#d7a9cb);--pink:#ff4f9a;--yel:#ffd23f;--sky:#4cc3ff;--line:light-dark(#ffd0e4,#5a2e62);--field:light-dark(#fff7fb,#2e1435)}
+/* Always pink, also when the phone is in dark mode */
+:root{color-scheme:light only;--bg:#ffd3e6;--bg2:#ffe6f1;--card:#fff;--ink:#5a0d33;--soft:#b8457c;--pink:#ff3d8b;--hot:#e8226f;--yel:#ffd23f;--sky:#4cc3ff;--line:#ffc6de;--field:#fff5fa}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{overscroll-behavior:none}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Fredoka,"Varela Round",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none;background-image:radial-gradient(circle at 12% 8%,light-dark(#ffe6f1,#3a1842) 0 90px,transparent 91px),radial-gradient(circle at 92% 30%,light-dark(#ffe6f1,#3a1842) 0 60px,transparent 61px)}
+html,body{overscroll-behavior:none;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.45 Fredoka,"Varela Round",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none;background-image:radial-gradient(circle at 12% 8%,var(--bg2) 0 90px,transparent 91px),radial-gradient(circle at 92% 30%,var(--bg2) 0 60px,transparent 61px)}
 input{-webkit-user-select:text;user-select:text}
 .wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 16px)}
 button,input,select{font:inherit;color:inherit}
@@ -42,33 +44,42 @@ button{cursor:pointer;border:0}
 .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
 .row b{font-weight:600}
 .row.tot{font-size:19px;font-weight:600}
-.tag{display:inline-block;background:var(--yel);color:#3a1238;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600;margin-inline-start:6px}
+.tag{display:inline-block;background:var(--yel);color:var(--ink);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600;margin-inline-start:6px}
 
 .inp{margin-top:18px;display:flex;align-items:center;background:var(--card);border-radius:22px;padding:6px 8px 6px 18px;box-shadow:0 4px 0 var(--line);direction:ltr}
 .inp span{font-size:32px;font-weight:700;color:var(--soft)}
-.inp input{flex:1;border:0;background:none;font-size:36px;font-weight:600;padding:8px 6px;outline:none;width:100%}
+.inp input{flex:1;border:0;background:none;font-size:36px;font-weight:600;padding:8px 6px;outline:none;width:100%;color:var(--ink)}
 .inp .clr{background:var(--line);border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.btn{border-radius:20px;min-height:64px;padding:8px 6px;font-weight:600;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .1s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn{border-radius:20px;min-height:64px;padding:8px 6px;font-weight:600;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(120,10,60,.22);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(120,10,60,.22)}
 .btn svg{width:26px;height:26px}
-.b1{background:var(--sky);color:#06304a}.b2{background:var(--pink);color:#fff}.b3{background:var(--yel);color:#3a1238}
+.b1{background:var(--sky);color:#06304a}.b2{background:var(--pink);color:#fff}.b3{background:var(--yel);color:var(--ink)}
 .btn.on{animation:pulse 1s infinite}@keyframes pulse{50%{filter:brightness(1.15);transform:scale(1.04)}}
 .msg{min-height:24px;margin:10px 4px 0;font-size:15px;color:var(--soft);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
-.chips button{background:var(--card);border:2px solid var(--sky);border-radius:999px;min-height:42px;padding:4px 14px;font-weight:600;font-size:17px}
-.chips button[aria-pressed=true]{background:var(--sky);color:#06304a}
+.chips button{background:var(--card);border:2px solid var(--pink);border-radius:999px;min-height:42px;padding:4px 14px;font-weight:600;font-size:17px;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--pink);color:#fff}
 
 .card{margin-top:16px;background:var(--card);border-radius:24px;padding:16px 18px;box-shadow:0 4px 0 var(--line)}
 .card h2{margin:0 0 10px;font-size:20px;font-weight:600}
+.sumrow{display:flex;align-items:center;gap:10px}
+.sumrow svg{width:22px;height:22px;flex:none;color:var(--pink)}
+.sumrow .txt{flex:1;font-size:15px;line-height:1.35}
+.sumrow .txt b{display:block;font-size:17px;font-weight:600}
+.sumrow .txt span{color:var(--soft)}
+.chg{background:var(--field);border:2px solid var(--line);border-radius:999px;min-height:40px;padding:4px 14px;font-size:15px;font-weight:600;flex:none}
+.more{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
-.f label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
-.f select,.f input{width:100%;min-height:46px;border:2px solid var(--line);border-radius:14px;background:var(--field);padding:6px 10px;font-size:16px}
+.f label,.f .l{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.f select,.f input{width:100%;min-height:46px;border:2px solid var(--line);border-radius:14px;background:var(--field);padding:6px 10px;font-size:16px;color:var(--ink)}
 .f input{direction:ltr;text-align:center}
+.locbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-bottom:12px;border-radius:14px;background:var(--pink);color:#fff;font-weight:600;font-size:15px}
+.locbtn svg{width:18px;height:18px}
 .note{font-size:13px;color:var(--soft);margin:10px 0 0}
 .fees{display:flex;gap:6px;flex-wrap:wrap}
 .fees button{min-height:40px;padding:4px 12px;border-radius:999px;background:var(--field);border:2px solid var(--line);font-size:15px}
-.fees button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#06304a;font-weight:600}
+.fees button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
 .fxline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--soft)}
 .fxline .dot{width:10px;height:10px;border-radius:50%;background:#bbb;flex:none}
 .fxline .dot.live{background:#2ecc71}.fxline .dot.old{background:var(--yel)}
@@ -82,6 +93,28 @@ button{cursor:pointer;border:0}
 .sum .num.ils{font-size:26px;color:var(--pink)}
 .empty{color:var(--soft);font-size:15px;margin:0}
 .ghost{background:none;color:var(--soft);text-decoration:underline;min-height:40px;font-size:14px}
+
+/* Live scanner */
+.scan{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+.scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan .box{position:absolute;left:6%;right:6%;top:24%;height:30%;border:4px solid var(--pink);border-radius:22px;box-shadow:0 0 0 100vmax rgba(90,13,51,.45)}
+.scan .box::after{content:"";position:absolute;left:8px;right:8px;height:3px;top:10%;background:var(--yel);border-radius:3px;animation:sweep 1.6s ease-in-out infinite alternate}
+@keyframes sweep{to{top:88%}}
+.scan .topbar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 14px 0}
+.scan .round{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font-size:24px;display:grid;place-items:center}
+.scan .round svg{width:24px;height:24px}
+.scan .round[aria-pressed=true]{background:var(--yel)}
+.scan .hint{position:relative;color:#fff;text-align:center;font-weight:600;font-size:17px;margin-top:12px;text-shadow:0 1px 4px #000}
+.scan .bottom{position:absolute;left:0;right:0;bottom:0;padding:14px 14px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(transparent,rgba(90,13,51,.85) 30%)}
+.scan .zoom{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;margin-bottom:12px;direction:ltr}
+.scan .zoom input{flex:1;accent-color:var(--pink);height:32px}
+.scan .live{background:#fff;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.scan .live .v{flex:1}
+.scan .live .v small{display:block;color:var(--soft);font-size:14px}
+.scan .live .v b{font-size:32px;line-height:1.1;color:var(--pink);font-weight:700}
+.scan .done{background:var(--pink);color:#fff;border-radius:18px;min-height:56px;padding:0 22px;font-size:18px;font-weight:700}
+.scan .chips button{background:rgba(255,255,255,.95)}
+.scan .chips button[aria-pressed=true]{background:var(--pink);color:#fff}
 </style>
 </head>
 <body>
@@ -89,16 +122,16 @@ button{cursor:pointer;border:0}
 
 <header class="top">
   <svg viewBox="0 0 100 100" aria-hidden="true">
-    <ellipse cx="50" cy="94" rx="30" ry="5" fill="#000" opacity=".12"/>
-    <path d="M35 32c0-14 30-14 30 0" fill="none" stroke="#ff4f9a" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="50" cy="94" rx="30" ry="5" fill="#e8226f" opacity=".15"/>
+    <path d="M35 32c0-14 30-14 30 0" fill="none" stroke="#ff3d8b" stroke-width="6" stroke-linecap="round"/>
     <path d="M18 32h64l-6 58H24z" fill="#ffd23f"/>
     <path d="M18 32h64l-1 9H19z" fill="#ffbf00"/>
     <path d="M24 90h52l1-8H23z" fill="#f2b400"/>
-    <circle cx="39" cy="56" r="4.5" fill="#3a1238"/><circle cx="61" cy="56" r="4.5" fill="#3a1238"/>
+    <circle cx="39" cy="56" r="4.5" fill="#5a0d33"/><circle cx="61" cy="56" r="4.5" fill="#5a0d33"/>
     <circle cx="40.5" cy="54.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="54.5" r="1.4" fill="#fff"/>
-    <circle cx="31" cy="65" r="5" fill="#ff8cbc" opacity=".8"/><circle cx="69" cy="65" r="5" fill="#ff8cbc" opacity=".8"/>
-    <path d="M42 66q8 8 16 0" fill="none" stroke="#3a1238" stroke-width="3.5" stroke-linecap="round"/>
-    <text x="50" y="84" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="12" fill="#3a1238">₪$</text>
+    <circle cx="31" cy="65" r="5" fill="#ff8cbc" opacity=".85"/><circle cx="69" cy="65" r="5" fill="#ff8cbc" opacity=".85"/>
+    <path d="M42 66q8 8 16 0" fill="none" stroke="#5a0d33" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="50" y="84" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="12" fill="#5a0d33">₪$</text>
   </svg>
   <div style="flex:1">
     <h1 data-t="title"></h1>
@@ -124,7 +157,7 @@ button{cursor:pointer;border:0}
 <section>
   <label class="inp" for="price"><span>$</span><input id="price" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00"><button class="clr" id="clr" type="button" aria-label="Clear">×</button></label>
   <div class="acts">
-    <button class="btn b1" id="scan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg><span data-t="scan"></span></button>
+    <button class="btn b1" id="scan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg><span data-t="scan"></span></button>
     <button class="btn b2" id="mic" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="talk"></span></button>
     <button class="btn b3" id="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="add"></span></button>
   </div>
@@ -134,17 +167,22 @@ button{cursor:pointer;border:0}
 </section>
 
 <section class="card">
-  <h2 data-t="settings"></h2>
-  <div class="grid">
-    <div class="f"><label for="state" data-t="state"></label><select id="state"></select></div>
-    <div class="f"><label for="rate" data-t="taxpct"></label><input id="rate" type="text" inputmode="decimal"></div>
+  <div class="sumrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <div class="txt"><b id="sumWhere"></b><span id="sumLine"></span></div>
+    <button class="chg" id="chg" type="button" aria-expanded="false" data-t="change"></button>
   </div>
-  <div class="grid" style="margin-top:12px">
-    <div class="f"><label data-t="cardfee"></label><div class="fees" id="fees"></div></div>
-    <div class="f"><label for="fx" data-t="fx"></label><input id="fx" type="text" inputmode="decimal"></div>
+  <div class="more" id="more" hidden>
+    <button class="locbtn" id="loc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-t="useloc"></span></button>
+    <div class="grid">
+      <div class="f"><label for="state" data-t="state"></label><select id="state"></select></div>
+      <div class="f"><label for="rate" data-t="taxpct"></label><input id="rate" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="f" style="margin-top:12px"><label for="fx" data-t="fx"></label><input id="fx" type="text" inputmode="decimal"></div>
+    <div class="fxline"><span class="dot" id="fxDot"></span><span id="fxInfo"></span><button type="button" id="fxRefresh" data-t="refresh"></button></div>
+    <div class="f" style="margin-top:14px"><span class="l" data-t="cardfee"></span><div class="fees" id="fees"></div></div>
+    <p class="note" data-t="note"></p>
   </div>
-  <div class="fxline"><span class="dot" id="fxDot"></span><span id="fxInfo"></span><button type="button" id="fxRefresh" data-t="refresh"></button></div>
-  <p class="note" data-t="note"></p>
 </section>
 
 <section class="card">
@@ -158,6 +196,25 @@ button{cursor:pointer;border:0}
 </section>
 
 </div>
+
+<div class="scan" id="scanner" hidden>
+  <video id="vid" playsinline muted autoplay></video>
+  <div class="box"></div>
+  <div class="topbar">
+    <button class="round" id="scanClose" type="button" aria-label="Close">×</button>
+    <button class="round" id="torch" type="button" aria-label="Flashlight" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 6H9zM9 8l1 14h4l1-14"/></svg></button>
+  </div>
+  <p class="hint" id="scanHint"></p>
+  <div class="bottom">
+    <div class="zoom" id="zoomRow" hidden><span>1×</span><input id="zoom" type="range" min="1" max="5" step="0.1" value="1" aria-label="Zoom"><span id="zoomMax">5×</span></div>
+    <div class="chips" id="scanChips" style="margin-bottom:10px"></div>
+    <div class="live">
+      <div class="v"><small id="liveLbl"></small><b class="num" id="liveIls">—</b></div>
+      <button class="done" id="scanDone" type="button" data-t="done"></button>
+    </div>
+  </div>
+</div>
+
 <script src="lib/ocr/tesseract.min.js" defer></script>
 <script src="app.js" defer></script>
 </body>

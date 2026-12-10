@@ -5,8 +5,8 @@ const Camera = NATIVE ? CAP.registerPlugin('Camera') : null;
 const Speech = NATIVE ? CAP.registerPlugin('SpeechRecognition') : null;
 
 const T={
-he:{title:"כמה זה בשקלים?",sub:"מחיר + מס אמריקאי = סה״כ בשקלים",youpay:"סה״כ לתשלום בשקלים",price:"מחיר על התווית",tax:"מס מכירה",fee:"עמלת כרטיס",totalusd:"סה״כ בקופה",taxils:"המס בשקלים",scan:"סריקה",talk:"דיבור",add:"לסל",settings:"הגדרות",state:"מדינה",taxpct:"מס %",cardfee:"עמלת כרטיס אשראי",fx:"שער $1 = ₪",refresh:"רענון",note:"אחוזי המס הם ממוצע של מס מדינה + מקומי, ומשתנים מעיר לעיר — אפשר לשנות לפי הקבלה.",basket:"הסל שלי",empty:"עוד לא הוספת כלום. הקלידי מחיר ולחצי ״לסל״.",baskettot:"סה״כ בסל",clearall:"לרוקן את הסל",item:"פריט",reading:"קוראת את התווית…",loadingOcr:"מכינה את הסורק (רק בפעם הראשונה)…",nofound:"לא מצאתי מחיר בתמונה, נסי שוב מקרוב או הקלידי",pick:"מצאתי כמה מחירים — לחצי על הנכון:",listening:"מקשיבה… תגידי מחיר",heard:"שמעתי: ",nomic:"אין אפשרות דיבור בטלפון הזה — אפשר להקליד",nomicperm:"צריך לאשר מיקרופון בהגדרות הטלפון",nocam:"אין גישה למצלמה — אשרי בהגדרות הטלפון",added:"נוסף לסל!",none:"בלי",other:"אחר",fxBoi:"שער יציג, בנק ישראל",fxEcb:"הבנק האירופי המרכזי",fxEr:"שער שוק",fxManual:"שער שהזנת ידנית",fxOld:"אין אינטרנט — שער שמור",fxNone:"אין אינטרנט — שער משוער",updated:"עודכן",live:"שער חי",fxLoading:"מביאה שער עדכני…"},
-en:{title:"How much in shekels?",sub:"Price + US tax = total in ₪",youpay:"You'll really pay (in shekels)",price:"Tag price",tax:"Sales tax",fee:"Card fee",totalusd:"Total at the till",taxils:"Tax in shekels",scan:"Scan",talk:"Talk",add:"Add",settings:"Settings",state:"State",taxpct:"Tax %",cardfee:"Credit card fee",fx:"$1 = ₪",refresh:"Refresh",note:"Tax % is the average state + local rate and changes city to city — edit it to match your receipt.",basket:"My basket",empty:"Nothing here yet. Type a price and tap “Add”.",baskettot:"Basket total",clearall:"Empty basket",item:"Item",reading:"Reading the tag…",loadingOcr:"Getting the scanner ready (first time only)…",nofound:"Couldn't find a price — try closer, or type it",pick:"Found a few prices — tap the right one:",listening:"Listening… say a price",heard:"Heard: ",nomic:"Talking isn't available on this phone — type the price",nomicperm:"Allow the microphone in your phone's settings",nocam:"No camera access — allow it in your phone's settings",added:"Added to basket!",none:"None",other:"Other",fxBoi:"Bank of Israel official rate",fxEcb:"European Central Bank",fxEr:"market rate",fxManual:"your own rate",fxOld:"offline — saved rate",fxNone:"offline — estimated rate",updated:"updated",live:"Live rate",fxLoading:"Getting today's rate…"}};
+he:{title:"כמה זה בשקלים?",sub:"מחיר + מס אמריקאי = סה״כ בשקלים",youpay:"סה״כ לתשלום בשקלים",price:"מחיר על התווית",tax:"מס מכירה",fee:"עמלת כרטיס",totalusd:"סה״כ בקופה",taxils:"המס בשקלים",scan:"סורק",talk:"דיבור",add:"לסל",change:"שינוי",useloc:"לפי המיקום שלי",state:"מדינה",taxpct:"מס %",cardfee:"עמלת כרטיס אשראי (מגדירים פעם אחת)",fx:"שער $1 = ₪",refresh:"רענון",note:"המס נקבע לפי המיקום שלך (ממוצע מדינה + מקומי) ואפשר לשנות לפי הקבלה.",basket:"הסל שלי",empty:"עוד לא הוספת כלום. סרקי או הקלידי מחיר ולחצי ״לסל״.",baskettot:"סה״כ בסל",clearall:"לרוקן את הסל",item:"פריט",loadingOcr:"מכינה את הסורק…",nofound:"לא מצאתי מחיר, נסי שוב או הקלידי",pick:"מצאתי כמה מחירים — לחצי על הנכון:",listening:"מקשיבה… תגידי מחיר",heard:"שמעתי: ",nomic:"אין אפשרות דיבור בטלפון הזה — אפשר להקליד",nomicperm:"צריך לאשר מיקרופון בהגדרות הטלפון",nocam:"אין גישה למצלמה — אשרי בהגדרות הטלפון",added:"נוסף לסל!",none:"בלי",other:"אחר",fxBoi:"שער יציג, בנק ישראל",fxEcb:"הבנק האירופי המרכזי",fxEr:"שער שוק",fxManual:"שער שהזנת ידנית",fxOld:"אין אינטרנט — שער שמור",fxNone:"אין אינטרנט — שער משוער",updated:"עודכן",fxLoading:"מביאה שער עדכני…",scanHint:"כווני את המחיר למסגרת",scanLooking:"מחפשת מחירים…",liveLbl:"סה״כ בשקלים כולל מס",done:"סיום",locating:"מאתרת מיקום…",notUS:"את לא בארה״ב כרגע — בחרי מדינה",locFail:"לא הצלחתי לאתר מיקום — בחרי מדינה",auto:"לפי מיקום",chooseState:"בחרי מדינה"},
+en:{title:"How much in shekels?",sub:"Price + US tax = total in ₪",youpay:"You'll really pay (in shekels)",price:"Tag price",tax:"Sales tax",fee:"Card fee",totalusd:"Total at the till",taxils:"Tax in shekels",scan:"Scanner",talk:"Talk",add:"Add",change:"Change",useloc:"Use my location",state:"State",taxpct:"Tax %",cardfee:"Credit card fee (set once)",fx:"$1 = ₪",refresh:"Refresh",note:"Tax is set from your location (average state + local rate) — edit it to match your receipt.",basket:"My basket",empty:"Nothing here yet. Scan or type a price and tap “Add”.",baskettot:"Basket total",clearall:"Empty basket",item:"Item",loadingOcr:"Getting the scanner ready…",nofound:"Couldn't find a price — try again or type it",pick:"Found a few prices — tap the right one:",listening:"Listening… say a price",heard:"Heard: ",nomic:"Talking isn't available on this phone — type the price",nomicperm:"Allow the microphone in your phone's settings",nocam:"No camera access — allow it in your phone's settings",added:"Added to basket!",none:"None",other:"Other",fxBoi:"Bank of Israel official rate",fxEcb:"European Central Bank",fxEr:"market rate",fxManual:"your own rate",fxOld:"offline — saved rate",fxNone:"offline — estimated rate",updated:"updated",fxLoading:"Getting today's rate…",scanHint:"Point the price into the frame",scanLooking:"Looking for prices…",liveLbl:"Total in shekels incl. tax",done:"Done",locating:"Finding your location…",notUS:"You're not in the US right now — pick a state",locFail:"Couldn't find your location — pick a state",auto:"from location",chooseState:"Pick a state"}};
 
 // Average combined state + local sales tax (approx.; edit to match the receipt)
 const S=[["AL","Alabama",9.29],["AK","Alaska",1.82],["AZ","Arizona",8.52],["AR","Arkansas",9.46],["CA","California",8.85],["CO","Colorado",7.81],["CT","Connecticut",6.35],["DE","Delaware",0],["DC","Washington DC",6],["FL","Florida",7.0],["GA","Georgia",7.38],["HI","Hawaii",4.5],["ID","Idaho",6.03],["IL","Illinois",8.86],["IN","Indiana",7],["IA","Iowa",6.94],["KS","Kansas",8.65],["KY","Kentucky",6],["LA","Louisiana",10.11],["ME","Maine",5.5],["MD","Maryland",6],["MA","Massachusetts",6.25],["MI","Michigan",6],["MN","Minnesota",8.04],["MS","Mississippi",7.06],["MO","Missouri",8.39],["MT","Montana",0],["NE","Nebraska",6.97],["NV","Nevada",8.24],["NH","New Hampshire",0],["NJ","New Jersey",6.6],["NM","New Mexico",7.62],["NY","New York",8.53],["NYC","New York City",8.875],["NC","North Carolina",7],["ND","North Dakota",7.04],["OH","Ohio",7.24],["OK","Oklahoma",8.98],["OR","Oregon",0],["PA","Pennsylvania",6.34],["RI","Rhode Island",7],["SC","South Carolina",7.49],["SD","South Dakota",6.11],["TN","Tennessee",9.56],["TX","Texas",8.2],["UT","Utah",7.25],["VT","Vermont",6.36],["VA","Virginia",5.77],["WA","Washington",9.38],["WV","West Virginia",6.59],["WI","Wisconsin",5.7],["WY","Wyoming",5.44]];
@@ -14,7 +14,7 @@ const FEES=[0,1.5,2.5,3];
 const FALLBACK_FX=3.269; // Bank of Israel, 8 Dec 2026 — only used before the first successful update
 const $=id=>document.getElementById(id);
 const K="shekelbuddy.v2";
-let st={lang:"he",state:"FL",rate:7,fee:0,price:"",basket:[],fx:null,fxSrc:"",fxUpd:"",fxAt:0,fxManual:null};
+let st={lang:"he",state:"FL",rate:7,fee:0,price:"",basket:[],fx:null,fxSrc:"",fxUpd:"",fxAt:0,fxManual:null,autoLoc:true,locAsked:false,locName:"",locAt:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const n=v=>{const x=parseFloat(String(v).replace(/[^0-9.]/g,""));return isFinite(x)?x:0};
@@ -23,8 +23,9 @@ const usd=v=>"$"+grp(v.toFixed(2));
 const ils=v=>"₪"+grp(v.toFixed(2));
 const t=k=>T[st.lang][k];
 const fx=()=>st.fxManual||st.fx||FALLBACK_FX;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function calc(p){const tax=p*st.rate/100,fee=(p+tax)*st.fee/100,tot=p+tax+fee;return{tax,fee,tot,ils:tot*fx()}}
-let fxState="idle";
+let fxState="idle",locNote="";
 
 function lang(){
   const he=st.lang==="he";document.documentElement.lang=st.lang;document.documentElement.dir=he?"rtl":"ltr";
@@ -33,6 +34,7 @@ function lang(){
   $("state").innerHTML=S.map(([c,nm,r])=>`<option value="${c}">${nm} · ${r}%</option>`).join("")+`<option value="__">${t("other")}</option>`;
   $("state").value=S.some(s=>s[0]===st.state)?st.state:"__";
   $("fees").innerHTML=FEES.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===st.fee}">${f?f+"%":t("none")}</button>`).join("");
+  $("scanHint").textContent=t("scanHint");$("liveLbl").textContent=t("liveLbl");
   render();
 }
 function fxText(){
@@ -46,6 +48,11 @@ function fxText(){
   d.classList.add(fresh?"live":"old");
   $("fxInfo").textContent=(fresh?"":t("fxOld")+" · ")+src+(when?" · "+t("updated")+" "+when:"");
 }
+function summary(){
+  const s=S.find(x=>x[0]===st.state);
+  $("sumWhere").textContent=locNote||(st.autoLoc&&st.locName?st.locName:(s?s[1]:t("chooseState")));
+  $("sumLine").textContent=`${t("tax")} ${+(+st.rate).toFixed(3)}% · $1 = ₪${(+fx()).toFixed(3)} · ${t("fee")}: ${st.fee?st.fee+"%":t("none")}`;
+}
 function render(){
   const p=n(st.price),c=calc(p);
   $("rPrice").textContent=usd(p);$("rTax").textContent=usd(c.tax);$("rRate").textContent=+(+st.rate).toFixed(3)+"%";
@@ -55,7 +62,7 @@ function render(){
   if(document.activeElement!==$("rate"))$("rate").value=st.rate;
   if(document.activeElement!==$("fx"))$("fx").value=(+fx()).toFixed(3);
   if(document.activeElement!==$("price"))$("price").value=st.price;
-  fxText();
+  fxText();summary();
   const L=$("list");L.innerHTML="";let su=0;
   st.basket.forEach((it,i)=>{const cc=calc(it.p);su+=cc.tot;
     const li=document.createElement("li");
@@ -67,10 +74,10 @@ function render(){
   $("bUsd").textContent=usd(su);$("bIls").textContent=ils(su*fx());
 }
 const say=m=>{$("msg").textContent=m||""};
-function showChips(list){
-  const c=$("chips");c.innerHTML="";
+function showChips(list,box,onPick){
+  const c=box||$("chips");c.innerHTML="";
   list.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="num";b.textContent=usd(v);b.setAttribute("aria-pressed",i===0);
-    b.onclick=()=>{setPrice(v);c.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};c.append(b)});
+    b.onclick=()=>{(onPick||setPrice)(v);c.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};c.append(b)});
 }
 function setPrice(v){st.price=(+v).toFixed(2);save();render()}
 
@@ -91,25 +98,48 @@ async function updateRate(force){
   fxState="failed";render();
 }
 
+// ---------- State from location ----------
+function locate(){
+  if(!navigator.geolocation){locNote=t("locFail");render();return}
+  locNote=t("locating");render();
+  navigator.geolocation.getCurrentPosition(async p=>{
+    try{
+      const {latitude:la,longitude:lo}=p.coords;
+      const j=await getJson(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=en`);
+      if(j.countryCode!=="US"){locNote=t("notUS");render();return}
+      let code=String(j.principalSubdivisionCode||"").replace("US-","");
+      const place=String(j.city||j.locality||"");
+      if(code==="NY"&&/new york|manhattan|brooklyn|queens|bronx|staten island/i.test(place+" "+(j.locality||"")))code="NYC";
+      const s=S.find(x=>x[0]===code);
+      if(!s){locNote=t("locFail");render();return}
+      st.state=code;st.rate=s[2];st.autoLoc=true;st.locAt=Date.now();
+      st.locName=(place&&place!==s[1]?place+", ":"")+s[1]+" · "+t("auto");
+      locNote="";save();lang();
+    }catch(e){locNote=t("locFail");render()}
+  },()=>{locNote=t("locFail");render()},{enableHighAccuracy:false,timeout:15000,maximumAge:10*60e3});
+}
+
 // ---------- Events ----------
 $("lhe").onclick=()=>{st.lang="he";save();lang()};$("len").onclick=()=>{st.lang="en";save();lang()};
 $("price").oninput=e=>{st.price=e.target.value.replace(/[^0-9.]/g,"");$("chips").innerHTML="";save();render()};
 $("clr").onclick=()=>{st.price="";$("chips").innerHTML="";say("");save();render();$("price").focus()};
-$("state").onchange=e=>{st.state=e.target.value;const s=S.find(x=>x[0]===st.state);if(s)st.rate=s[2];save();render();if(!s)$("rate").focus()};
-$("rate").oninput=e=>{st.rate=n(e.target.value);st.state="__";$("state").value="__";save();render()};
+$("chg").onclick=()=>{const m=$("more"),open=m.hidden;m.hidden=!open;$("chg").setAttribute("aria-expanded",open)};
+$("loc").onclick=()=>locate();
+$("state").onchange=e=>{st.state=e.target.value;st.autoLoc=false;locNote="";const s=S.find(x=>x[0]===st.state);if(s)st.rate=s[2];save();render();if(!s)$("rate").focus()};
+$("rate").oninput=e=>{st.rate=n(e.target.value);st.state="__";st.autoLoc=false;$("state").value="__";save();render()};
 $("fx").oninput=e=>{const v=n(e.target.value);if(v>1&&v<10){st.fxManual=v;save();render()}};
 $("fxRefresh").onclick=()=>{st.fxManual=null;save();render();updateRate(true)};
 $("fees").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.fee=+b.dataset.f;save();lang()};
 $("add").onclick=()=>{const p=n(st.price);if(!p){$("price").focus();return}st.basket.push({p});st.price="";$("chips").innerHTML="";save();render();say(t("added"))};
 $("clearAll").onclick=()=>{st.basket=[];save();render()};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateRate(false)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){updateRate(false);if(st.autoLoc&&Date.now()-st.locAt>3*36e5)locate()}});
 
-// ---------- Scan a price tag (on the phone, offline) ----------
+// ---------- Reading prices from text ----------
 function extractPrices(text){
   const found=new Map();
   const add=(v,score)=>{v=Math.round(v*100)/100;if(!(v>0&&v<100000))return;if(!found.has(v)||found.get(v)<score)found.set(v,score)};
   for(let line of text.split(/\n/)){
-    line=line.replace(/(?<=\d)[Oo]|[Oo](?=\d)/g,"0").replace(/(?<=\d)[lI|]|[lI|](?=\d)/g,"1").replace(/(?<=\d),(?=\d{2}(?!\d))/g,".");
+    line=line.replace(/(?<=\d)[Oo]|[Oo](?=\d)/g,"0").replace(/(?<=\d)[lI|]|[lI|](?=\d)/g,"1").replace(/(?<=\d),(?=\d{2}(?!\d))/g,".").replace(/(?<=\d)\s?\.\s?(?=\d{2}\b)/g,".");
     let bonus=0;
     if(/sale|now|only|special|price|you pay|each/i.test(line))bonus+=2;
     if(/reg\b|regular|was|save|compare|orig/i.test(line))bonus-=2;
@@ -126,49 +156,116 @@ function extractPrices(text){
   }
   return[...found].sort((a,b)=>b[1]-a[1]||b[0]-a[0]).slice(0,5).map(x=>x[0]);
 }
-let ocrWorker=null;
-async function getOcr(){
-  if(ocrWorker)return ocrWorker;
-  if(!window.Tesseract)throw new Error("ocr-missing");
-  say(t("loadingOcr"));
-  ocrWorker=await Tesseract.createWorker("eng",1,{workerPath:"lib/ocr/worker.min.js",corePath:"lib/ocr",langPath:"lib/ocr/lang",gzip:true,workerBlobURL:false});
-  await ocrWorker.setParameters({tessedit_char_whitelist:"0123456789$.,/¢ abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"});
-  return ocrWorker;
+window.__extractPrices=extractPrices;
+let ocrReady=null;
+function getOcr(){
+  if(ocrReady)return ocrReady;
+  ocrReady=(async()=>{
+    if(!window.Tesseract)throw new Error("ocr-missing");
+    const w=await Tesseract.createWorker("eng",1,{workerPath:"lib/ocr/worker.min.js",corePath:"lib/ocr",langPath:"lib/ocr/lang",gzip:true,workerBlobURL:false});
+    await w.setParameters({tessedit_pageseg_mode:"11",tessedit_char_whitelist:"0123456789$.,/¢ abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"});
+    return w;
+  })();
+  ocrReady.catch(()=>{ocrReady=null});
+  return ocrReady;
 }
-function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
-function prep(img){
-  const sc=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
-  const cv=document.createElement("canvas");cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);
-  const c=cv.getContext("2d");c.drawImage(img,0,0,cv.width,cv.height);
-  const d=c.getImageData(0,0,cv.width,cv.height),p=d.data;let lo=255,hi=0;
+// grayscale + stretch contrast, so small or far prices read better
+function enhance(c,w,h){
+  const d=c.getImageData(0,0,w,h),p=d.data;let lo=255,hi=0;
   for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=g;if(g<lo)lo=g;if(g>hi)hi=g}
   const k=255/Math.max(1,hi-lo);
   for(let i=0;i<p.length;i+=4){const g=(p[i]-lo)*k;p[i]=p[i+1]=p[i+2]=g}
-  c.putImageData(d,0,0);return cv;
+  c.putImageData(d,0,0);
 }
-async function readTag(src){
-  const btn=$("scan");btn.classList.add("on");$("chips").innerHTML="";
+
+// ---------- Live scanner ----------
+const V=$("vid"),SC=$("scanner");
+let stream=null,track=null,scanning=false,hwZoom=false,zoom=1,current=null,lastTop=null,seen=0,buzzed=null;
+const frame=document.createElement("canvas"),fctx=frame.getContext("2d",{willReadFrequently:true});
+function cropFrame(){
+  const vw=V.videoWidth,vh=V.videoHeight;if(!vw||!vh)return null;
+  const W=V.clientWidth,H=V.clientHeight,box=SC.querySelector(".box").getBoundingClientRect(),sb=SC.getBoundingClientRect();
+  const s=Math.max(W/vw,H/vh),ox=(W-vw*s)/2,oy=(H-vh*s)/2,z=hwZoom?1:zoom;
+  const toV=(x,y)=>[((x-W/2)/z+W/2-ox)/s,((y-H/2)/z+H/2-oy)/s];
+  let [x0,y0]=toV(box.left-sb.left,box.top-sb.top),[x1,y1]=toV(box.right-sb.left,box.bottom-sb.top);
+  x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(vw,x1);y1=Math.min(vh,y1);
+  const cw=x1-x0,ch=y1-y0;if(cw<20||ch<20)return null;
+  const up=Math.min(3,Math.max(1,1100/cw));
+  frame.width=Math.round(cw*up);frame.height=Math.round(ch*up);
+  fctx.imageSmoothingQuality="high";fctx.drawImage(V,x0,y0,cw,ch,0,0,frame.width,frame.height);
+  enhance(fctx,frame.width,frame.height);return frame;
+}
+function pick(v){current=v;$("liveIls").textContent=ils(calc(v).ils)+"  ·  "+usd(v)}
+function onFrame(list){
+  if(!list.length){if(!current)$("scanHint").textContent=t("scanLooking");return}
+  if(list[0]===lastTop)seen++;else{lastTop=list[0];seen=1}
+  if(!current||(seen>=2&&current!==list[0])){pick(list[0]);showChips(list.slice(0,4),$("scanChips"),pick)}
+  if(current&&buzzed!==current){buzzed=current;try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+  $("scanHint").textContent="";
+}
+async function loop(){
+  let w;try{w=await getOcr()}catch(e){$("scanHint").textContent=t("nofound");return}
+  $("scanHint").textContent=t("scanLooking");
+  while(scanning){
+    const cv=V.readyState>=2?cropFrame():null;
+    if(cv){try{const {data}=await w.recognize(cv);if(!scanning)break;onFrame(extractPrices(data.text||""))}catch(e){await sleep(200)}}
+    else await sleep(120);
+  }
+}
+async function openScanner(){
+  current=null;lastTop=null;seen=0;buzzed=null;zoom=1;
+  $("liveIls").textContent="—";$("scanChips").innerHTML="";$("scanHint").textContent=t("loadingOcr");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("no-camera");
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}});
+  track=stream.getVideoTracks()[0];V.srcObject=stream;V.style.transform="";
+  SC.hidden=false;document.body.style.overflow="hidden";
+  try{await V.play()}catch(e){}
+  const caps=track.getCapabilities?track.getCapabilities():{};
+  try{if(caps.focusMode&&caps.focusMode.includes("continuous"))await track.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}
+  hwZoom=!!caps.zoom&&caps.zoom.max>1;
+  const zr=$("zoom");
+  if(hwZoom){zr.min=caps.zoom.min||1;zr.max=Math.min(caps.zoom.max,10);zr.step=caps.zoom.step||.1;zr.value=caps.zoom.min||1}else{zr.min=1;zr.max=4;zr.step=.1;zr.value=1}
+  $("zoomMax").textContent=(+zr.max).toFixed(0)+"×";$("zoomRow").hidden=false;
+  $("torch").hidden=!caps.torch;$("torch").setAttribute("aria-pressed","false");
+  scanning=true;loop();
+}
+function closeScanner(useIt){
+  scanning=false;SC.hidden=true;document.body.style.overflow="";
+  if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;track=null;V.srcObject=null;
+  if(useIt&&current!=null){setPrice(current);say("");$("chips").innerHTML=""}
+}
+$("zoom").oninput=e=>{zoom=+e.target.value;if(hwZoom&&track){track.applyConstraints({advanced:[{zoom}]}).catch(()=>{})}else V.style.transform=`scale(${zoom})`};
+$("torch").onclick=()=>{const on=$("torch").getAttribute("aria-pressed")!=="true";$("torch").setAttribute("aria-pressed",on);if(track)track.applyConstraints({advanced:[{torch:on}]}).catch(()=>{})};
+$("scanClose").onclick=()=>closeScanner(false);
+$("scanDone").onclick=()=>closeScanner(true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!SC.hidden)closeScanner(false)});
+
+// Photo fallback when the live camera can't open
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+async function readPhoto(src){
+  const btn=$("scan");btn.classList.add("on");$("chips").innerHTML="";say(t("loadingOcr"));
   try{
-    const w=await getOcr();say(t("reading"));
-    const img=await loadImg(src);
-    const {data}=await w.recognize(prep(img));
-    const list=extractPrices(data.text||"");
+    const w=await getOcr();const img=await loadImg(src);
+    const sc=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+    const cv=document.createElement("canvas");cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);
+    const c=cv.getContext("2d");c.drawImage(img,0,0,cv.width,cv.height);enhance(c,cv.width,cv.height);
+    const {data}=await w.recognize(cv);const list=extractPrices(data.text||"");
     if(!list.length){say(t("nofound"));return}
-    setPrice(list[0]);
-    if(list.length>1){say(t("pick"));showChips(list)}else say("");
-  }catch(e){console.error(e);say(t("nofound"))}
-  finally{btn.classList.remove("on")}
+    setPrice(list[0]);if(list.length>1){say(t("pick"));showChips(list)}else say("");
+  }catch(e){say(t("nofound"))}finally{btn.classList.remove("on")}
 }
-window.__extractPrices=extractPrices;window.__readTag=readTag;
+window.__readTag=readPhoto;
 $("scan").onclick=async()=>{
-  if(!NATIVE){$("file").click();return}
-  try{
-    const ph=await Camera.getPhoto({resultType:"dataUrl",source:"PROMPT",quality:85,width:1800,correctOrientation:true,
-      promptLabelHeader:st.lang==="he"?"תווית מחיר":"Price tag",promptLabelPhoto:st.lang==="he"?"מהגלריה":"From photos",promptLabelPicture:st.lang==="he"?"לצלם":"Take photo",promptLabelCancel:st.lang==="he"?"ביטול":"Cancel"});
-    if(ph&&ph.dataUrl)readTag(ph.dataUrl);
-  }catch(e){const m=String(e&&e.message||e);if(/denied|permission/i.test(m))say(t("nocam"))}
+  try{await openScanner()}
+  catch(e){
+    closeScanner(false);
+    const m=String(e&&(e.name||e.message)||e);
+    if(/NotAllowed|denied|permission/i.test(m)){say(t("nocam"));return}
+    if(NATIVE){try{const ph=await Camera.getPhoto({resultType:"dataUrl",source:"CAMERA",quality:85,width:1800,correctOrientation:true});if(ph&&ph.dataUrl)readPhoto(ph.dataUrl)}catch(x){}}
+    else $("file").click();
+  }
 };
-$("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f){const u=URL.createObjectURL(f);readTag(u).finally(()=>setTimeout(()=>URL.revokeObjectURL(u),5000))}};
+$("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f){const u=URL.createObjectURL(f);readPhoto(u).finally(()=>setTimeout(()=>URL.revokeObjectURL(u),5000))}};
 
 // ---------- Say a price ----------
 const W={zero:0,oh:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -237,5 +334,7 @@ $("mic").onclick=async()=>{
 
 lang();
 updateRate(false);
+if(!st.locAsked){st.locAsked=true;save();locate()}else if(st.autoLoc&&Date.now()-st.locAt>3*36e5)locate();
+setTimeout(()=>getOcr().catch(()=>{}),1500); // warm up the scanner so it opens instantly
 if('serviceWorker' in navigator&&!NATIVE)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
