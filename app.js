@@ -424,5 +424,5 @@ lang();
 updateRate(false);
 if(!st.locAsked){st.locAsked=true;save();locate()}else if(st.autoLoc&&Date.now()-st.locAt>3*36e5)locate();
 setTimeout(()=>getOcr().catch(()=>{}),1500); // warm up the scanner so it opens instantly
-if('serviceWorker' in navigator&&!NATIVE)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&!NATIVE)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 }
